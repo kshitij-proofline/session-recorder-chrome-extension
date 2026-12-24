@@ -192,7 +192,7 @@ export function collapseRepeatedRequests(): Transform {
     // First pass: bucket the indices of collapsible net-requests per group.
     const groupIndices = new Map<string, number[]>();
     events.forEach((e, i) => {
-      if (isProtected(e) || !isNetRequest(e)) return;
+      if (isProtected(e) || !isNetRequest(e) || e.payload.websocket) return;
       const key = `${e.payload.method.toUpperCase()} ${normalizePath(
         e.payload.url,
       )}`;
